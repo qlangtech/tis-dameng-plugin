@@ -164,7 +164,7 @@ public class FlinkCDCDaMengSourceFunction implements IMQListener<List<ReaderSour
             }));
 
             sourceChannel.setFocusTabs(tabs //
-                    , dataXProcessor.getTabAlias(null), (tabName) -> DTOStream.createDispatched(tabName,
+                    , dataXProcessor, (tabName) -> DTOStream.createDispatched(tabName,
                             sourceFactory.independentBinLogMonitor));
             return sourceChannel;
         } catch (Exception e) {
